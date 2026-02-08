@@ -203,6 +203,16 @@ Content lives in AGENTS.md at both levels; CLAUDE.md files never hold content.
 
 ## Known Issues
 
+### Treesitter parser crashes on macOS (Apple Silicon)
+On Apple Silicon Macs, nvim crashes with `SIGKILL (Code Signature Invalid)` when treesitter tries to load parser `.so` files. This happens because locally-compiled parsers lack valid code signatures that macOS requires.
+
+**Fix:** Parsers are auto-signed via an autocommand in `nvim/.config/nvim/lua/plugins/treesitter.lua` after `:TSInstall`. To manually sign all parsers:
+```bash
+./scripts/sign-treesitter-parsers.sh
+```
+
+**Debugging:** Check crash reports at `~/Library/Logs/DiagnosticReports/nvim-*.ips`
+
 ### noice.nvim crashes
 
 noice.nvim can cause nvim to crash when pressing `:` to enter command mode. This is due to
